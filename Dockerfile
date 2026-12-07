@@ -65,8 +65,9 @@ RUN composer install \
     --prefer-dist \
     --optimize-autoloader
 
-# Set Laravel permissions
-RUN chown -R www-data:www-data storage bootstrap/cache \
+# Set Laravel permissions and storage symlink
+RUN php artisan storage:link \
+    && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 10000

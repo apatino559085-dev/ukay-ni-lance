@@ -35,7 +35,7 @@ class ProductsTable
             ->columns([
                 ImageColumn::make('primaryImage.image_path')
                     ->label('Photo')
-                    ->disk('public')
+                    ->disk(fn () => config('filesystems.default') === 's3' ? 's3' : 'public')
                     ->square(),
                 TextColumn::make('sku')
                     ->label('SKU')

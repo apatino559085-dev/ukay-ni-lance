@@ -141,7 +141,7 @@ class ProductForm
                             ->components([
                                 FileUpload::make('image_path')
                                     ->label('Image (Max 2MB)')
-                                    ->disk('public')
+                                    ->disk(fn () => config('filesystems.default') === 's3' ? 's3' : 'public')
                                     ->directory('products')
                                     ->image()
                                     ->maxSize(2048)
