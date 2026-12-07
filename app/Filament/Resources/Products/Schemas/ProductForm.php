@@ -143,6 +143,8 @@ class ProductForm
                                     ->label('Image (Max 10MB)')
                                     ->disk(fn () => config('filesystems.default') === 's3' ? 's3' : 'public')
                                     ->directory('products')
+                                    ->visibility('public')
+                                    ->fetchFileInformation(false)
                                     ->image()
                                     ->maxSize(10240)
                                     ->required(),
