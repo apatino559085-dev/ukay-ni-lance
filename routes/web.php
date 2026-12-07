@@ -11,6 +11,19 @@ use App\Http\Controllers\Storefront\PaymentController;
 use App\Http\Controllers\Storefront\ProductController;
 use App\Http\Controllers\Webhooks\PaymentWebhookController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/media/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+
+    $disk = config('filesystems.default') === 's3' ? 's3' : 'public';
+
+    abort_unless(Storage::disk($disk)->exists($path), 404);
+
+    return Storage::disk($disk)->response($path, null, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('media.show');
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/shop', [ProductController::class, 'index'])->name('shop');
@@ -40,6 +53,7 @@ Route::get('/payment/{order:order_number}/cancelled', [PaymentController::class,
 Route::post('/webhooks/maya', [PaymentWebhookController::class, 'maya'])
     ->middleware('throttle:webhooks')
     ->name('webhooks.maya');
+
 
 // Secure Order Tracking
 Route::get('/track-order', [OrderTrackingController::class, 'index'])->name('orders.track');

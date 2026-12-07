@@ -36,8 +36,10 @@ class ProductImage extends Model
             return $this->image_path;
         }
 
-        $disk = config('filesystems.default') === 's3' ? 's3' : 'public';
+        if (config('filesystems.default') === 's3') {
+            return route('media.show', ['path' => ltrim($this->image_path, '/')]);
+        }
 
-        return Storage::disk($disk)->url($this->image_path);
+        return Storage::disk('public')->url($this->image_path);
     }
 }
