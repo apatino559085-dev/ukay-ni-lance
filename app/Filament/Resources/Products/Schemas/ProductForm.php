@@ -140,11 +140,11 @@ class ProductForm
                             ->columns(2)
                             ->components([
                                 FileUpload::make('image_path')
-                                    ->label('Image (Max 2MB)')
+                                    ->label('Image (Max 10MB)')
                                     ->disk(fn () => config('filesystems.default') === 's3' ? 's3' : 'public')
                                     ->directory('products')
                                     ->image()
-                                    ->maxSize(2048)
+                                    ->maxSize(10240)
                                     ->required(),
                                 TextInput::make('alt_text')
                                     ->label('Alt Text')
